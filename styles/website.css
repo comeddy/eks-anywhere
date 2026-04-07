@@ -1,0 +1,77 @@
+/* EKS Anywhere Workshop Custom Styles */
+
+:root {
+  --primary-color: #232F3E;
+  --accent-color: #FF9900;
+  --text-color: #333;
+}
+
+.book .book-summary {
+  background: var(--primary-color);
+}
+
+.book .book-summary ul.summary li a,
+.book .book-summary ul.summary li span {
+  color: #ccc;
+}
+
+.book .book-summary ul.summary li.active > a {
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+.book-body .page-wrapper .page-inner section.normal code {
+  background: #f6f8fa;
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.book-body .page-wrapper .page-inner section.normal pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.book-body .page-wrapper .page-inner section.normal table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.book-body .page-wrapper .page-inner section.normal table th {
+  background: var(--primary-color);
+  color: white;
+  padding: 8px 12px;
+}
+
+.book-body .page-wrapper .page-inner section.normal table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Hint styles */
+.hint {
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+.hint.tip {
+  background: #e6f7e6;
+  border-left: 4px solid #28a745;
+}
+
+.hint.info {
+  background: #e7f3fe;
+  border-left: 4px solid #2196F3;
+}
+
+.hint.warning {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.hint.danger {
+  background: #f8d7da;
+  border-left: 4px solid #dc3545;
+}

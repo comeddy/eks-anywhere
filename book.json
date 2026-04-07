@@ -1,0 +1,13 @@
+{
+  "title": "EKS Anywhere Workshop",
+  "description": "Amazon EKS Anywhere를 활용한 온프레미스 Kubernetes 클러스터 구축 및 운영 워크샵",
+  "author": "AWS Workshop",
+  "language": "ko",
+  "gitbook": "3.2.3",
+  "plugins": [
+    "-sharing"
+  ],
+  "styles": {
+    "website": "styles/website.css"
+  }
+}
