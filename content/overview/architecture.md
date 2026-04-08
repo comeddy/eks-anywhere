@@ -6,41 +6,7 @@ EKS Anywhere의 핵심 아키텍처 컴포넌트를 알아봅니다.
 
 EKS Anywhere는 **관리 클러스터(Management Cluster)**와 **워크로드 클러스터(Workload Cluster)** 두 가지 유형으로 구성됩니다.
 
-```
-+--------------------------------------------------------------+
-|                    Management Cluster                        |
-|                                                              |
-|  +-----------------+  +-----------------+  +--------------+  |
-|  |   CAPI          |  |   EKS-A         |  |  Flux        |  |
-|  |   Controllers   |  |   Controllers   |  |  (GitOps)    |  |
-|  |                 |  |                 |  |              |  |
-|  |  - Core         |  |  - Cluster      |  |  - Source    |  |
-|  |  - Bootstrap    |  |  - Provider     |  |  - Kustomize |  |
-|  |  - Control Plane|  |  - Packages     |  |  - Helm      |  |
-|  +-----------------+  +-----------------+  +--------------+  |
-|           |                     |                            |
-|           v                     v                            |
-|  +------------------------------------------------------+   |
-|  |              Cluster Lifecycle Management             |   |
-|  |  Create --> Upgrade --> Scale --> Delete              |   |
-|  +------------------------------------------------------+   |
-+---------------+----------------------+-------------------+---+
-                |                      |
-                v                      v
-+------------------------+  +------------------------+
-|   Workload Cluster A   |  |   Workload Cluster B   |
-|                        |  |                        |
-|  +------------------+  |  |  +------------------+  |
-|  |  Control Plane   |  |  |  |  Control Plane   |  |
-|  |  (kube-apiserver,|  |  |  |  (kube-apiserver,|  |
-|  |   etcd, etc.)    |  |  |  |   etcd, etc.)    |  |
-|  +------------------+  |  |  +------------------+  |
-|  +------------------+  |  |  +------------------+  |
-|  |  Worker Nodes    |  |  |  |  Worker Nodes    |  |
-|  |  (App workloads) |  |  |  |  (App workloads) |  |
-|  +------------------+  |  |  +------------------+  |
-+------------------------+  +------------------------+
-```
+![EKS Anywhere 클러스터 아키텍처](images/cluster-architecture.svg)
 
 ## 핵심 컴포넌트
 
@@ -65,27 +31,7 @@ EKS Anywhere는 **관리 클러스터(Management Cluster)**와 **워크로드 �
 
 ## 클러스터 생성 흐름
 
-```
-1. eksctl anywhere create cluster
-        |
-        v
-2. 부트스트랩 클러스터 생성 (Kind)
-        |
-        v
-3. CAPI 컴포넌트 설치
-        |
-        v
-4. 대상 클러스터 프로비저닝
-        |
-        v
-5. 워크로드 이관 (Pivot)
-        |
-        v
-6. 부트스트랩 클러스터 삭제
-        |
-        v
-7. 클러스터 준비 완료
-```
+![클러스터 생성 흐름](images/cluster-creation-flow.svg)
 
 > **참고:** 부트스트랩 클러스터는 임시 클러스터로, 대상 클러스터가 완전히 준비되면 자동으로 삭제됩니다. 이 과정을 **피봇(Pivot)**이라고 합니다.
 

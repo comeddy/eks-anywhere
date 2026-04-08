@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 680" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="stepGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF9900;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFAD33;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="stepGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#146EB4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A8FE3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="stepGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1B660F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2D8C1F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A2E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213E;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="1" stdDeviation="3" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="700" height="680" rx="16" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="350" y="40" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="bold">클러스터 생성 흐름</text>
+  <line x1="200" y1="52" x2="500" y2="52" stroke="#FF9900" stroke-width="2" opacity="0.5"/>
+
+  <!-- Step 1 -->
+  <rect x="150" y="75" width="400" height="52" rx="26" fill="url(#stepGrad1)" filter="url(#glow)"/>
+  <circle cx="185" cy="101" r="16" fill="#232F3E" opacity="0.5"/>
+  <text x="185" y="106" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">1</text>
+  <text x="370" y="97" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="bold">eksctl anywhere create cluster</text>
+  <text x="370" y="113" text-anchor="middle" fill="#232F3E" font-size="10" opacity="0.8">CLI 명령 실행</text>
+
+  <!-- Arrow 1-2 -->
+  <line x1="350" y1="127" x2="350" y2="152" stroke="#FF9900" stroke-width="2"/>
+  <polygon points="345,150 350,160 355,150" fill="#FF9900"/>
+
+  <!-- Step 2 -->
+  <rect x="150" y="160" width="400" height="52" rx="26" fill="url(#stepGrad2)" filter="url(#glow)"/>
+  <circle cx="185" cy="186" r="16" fill="#0A3D6B" opacity="0.5"/>
+  <text x="185" y="191" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">2</text>
+  <text x="370" y="182" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">부트스트랩 클러스터 생성</text>
+  <text x="370" y="198" text-anchor="middle" fill="#B8D4E8" font-size="10">Kind 기반 임시 클러스터</text>
+
+  <!-- Arrow 2-3 -->
+  <line x1="350" y1="212" x2="350" y2="237" stroke="#1A8FE3" stroke-width="2"/>
+  <polygon points="345,235 350,245 355,235" fill="#1A8FE3"/>
+
+  <!-- Step 3 -->
+  <rect x="150" y="245" width="400" height="52" rx="26" fill="url(#stepGrad2)" filter="url(#glow)"/>
+  <circle cx="185" cy="271" r="16" fill="#0A3D6B" opacity="0.5"/>
+  <text x="185" y="276" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">3</text>
+  <text x="370" y="267" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">CAPI 컴포넌트 설치</text>
+  <text x="370" y="283" text-anchor="middle" fill="#B8D4E8" font-size="10">Cluster API, Provider, Bootstrap</text>
+
+  <!-- Arrow 3-4 -->
+  <line x1="350" y1="297" x2="350" y2="322" stroke="#1A8FE3" stroke-width="2"/>
+  <polygon points="345,320 350,330 355,320" fill="#1A8FE3"/>
+
+  <!-- Step 4 -->
+  <rect x="150" y="330" width="400" height="52" rx="26" fill="url(#stepGrad2)" filter="url(#glow)"/>
+  <circle cx="185" cy="356" r="16" fill="#0A3D6B" opacity="0.5"/>
+  <text x="185" y="361" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">4</text>
+  <text x="370" y="352" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">대상 클러스터 프로비저닝</text>
+  <text x="370" y="368" text-anchor="middle" fill="#B8D4E8" font-size="10">Control Plane + Worker Nodes</text>
+
+  <!-- Arrow 4-5 -->
+  <line x1="350" y1="382" x2="350" y2="407" stroke="#1A8FE3" stroke-width="2"/>
+  <polygon points="345,405 350,415 355,405" fill="#1A8FE3"/>
+
+  <!-- Step 5 - Pivot (highlighted) -->
+  <rect x="150" y="415" width="400" height="52" rx="26" fill="url(#stepGrad1)" filter="url(#glow)"/>
+  <circle cx="185" cy="441" r="16" fill="#232F3E" opacity="0.5"/>
+  <text x="185" y="446" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">5</text>
+  <text x="370" y="437" text-anchor="middle" fill="#232F3E" font-size="13" font-weight="bold">워크로드 이관 (Pivot)</text>
+  <text x="370" y="453" text-anchor="middle" fill="#232F3E" font-size="10" opacity="0.8">부트스트랩 → 대상 클러스터로 CAPI 리소스 이동</text>
+
+  <!-- Arrow 5-6 -->
+  <line x1="350" y1="467" x2="350" y2="492" stroke="#FF9900" stroke-width="2"/>
+  <polygon points="345,490 350,500 355,490" fill="#FF9900"/>
+
+  <!-- Step 6 -->
+  <rect x="150" y="500" width="400" height="52" rx="26" fill="url(#stepGrad2)" filter="url(#glow)"/>
+  <circle cx="185" cy="526" r="16" fill="#0A3D6B" opacity="0.5"/>
+  <text x="185" y="531" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">6</text>
+  <text x="370" y="522" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">부트스트랩 클러스터 삭제</text>
+  <text x="370" y="538" text-anchor="middle" fill="#B8D4E8" font-size="10">임시 Kind 클러스터 정리</text>
+
+  <!-- Arrow 6-7 -->
+  <line x1="350" y1="552" x2="350" y2="577" stroke="#2D8C1F" stroke-width="2"/>
+  <polygon points="345,575 350,585 355,575" fill="#2D8C1F"/>
+
+  <!-- Step 7 - Complete -->
+  <rect x="150" y="585" width="400" height="52" rx="26" fill="url(#stepGrad3)" filter="url(#glow)"/>
+  <circle cx="185" cy="611" r="16" fill="#0D3B07" opacity="0.5"/>
+  <text x="185" y="616" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">7</text>
+  <text x="370" y="607" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">클러스터 준비 완료</text>
+  <text x="370" y="623" text-anchor="middle" fill="#AAD4A0" font-size="10">kubeconfig 생성, kubectl 사용 가능</text>
+
+  <!-- Decorative side labels -->
+  <text x="130" y="186" text-anchor="end" fill="#FF9900" font-size="10" opacity="0.6">Bootstrap</text>
+  <text x="130" y="196" text-anchor="end" fill="#FF9900" font-size="10" opacity="0.6">Phase</text>
+  <line x1="135" y1="160" x2="135" y2="382" stroke="#FF9900" stroke-width="1" opacity="0.2"/>
+
+  <text x="130" y="441" text-anchor="end" fill="#FF9900" font-size="10" opacity="0.6">Pivot</text>
+  <text x="130" y="451" text-anchor="end" fill="#FF9900" font-size="10" opacity="0.6">Phase</text>
+  <line x1="135" y1="415" x2="135" y2="552" stroke="#FF9900" stroke-width="1" opacity="0.2"/>
+
+  <!-- Checkmark icon for step 7 -->
+  <circle cx="555" cy="611" r="14" fill="#2D8C1F" stroke="#AAD4A0" stroke-width="1.5"/>
+  <polyline points="548,611 553,617 563,605" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

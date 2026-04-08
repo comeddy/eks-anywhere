@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 620" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="mgmtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#232F3E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#37475A;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="compGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9900;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#FF9900;stop-opacity:0.05" />
+    </linearGradient>
+    <linearGradient id="wkGradA" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B660F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2D8C1F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="wkGradB" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B660F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2D8C1F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="lifecycleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#146EB4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A8FE3;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <filter id="shadowSm" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Management Cluster -->
+  <rect x="30" y="20" width="760" height="310" rx="12" fill="url(#mgmtGrad)" filter="url(#shadow)"/>
+  <rect x="30" y="20" width="760" height="42" rx="12" fill="#FF9900"/>
+  <rect x="30" y="42" width="760" height="20" fill="#FF9900"/>
+  <text x="410" y="50" text-anchor="middle" fill="#232F3E" font-size="16" font-weight="bold">Management Cluster</text>
+
+  <!-- CAPI Controllers -->
+  <rect x="60" y="80" width="220" height="140" rx="8" fill="url(#compGrad)" stroke="#FF9900" stroke-width="1.5" filter="url(#shadowSm)"/>
+  <rect x="60" y="80" width="220" height="32" rx="8" fill="#FF9900" opacity="0.2"/>
+  <text x="170" y="102" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">CAPI Controllers</text>
+  <circle cx="82" cy="130" r="4" fill="#FF9900"/>
+  <text x="94" y="134" fill="#D5DBDB" font-size="12">Core Controller</text>
+  <circle cx="82" cy="155" r="4" fill="#FF9900"/>
+  <text x="94" y="159" fill="#D5DBDB" font-size="12">Bootstrap Controller</text>
+  <circle cx="82" cy="180" r="4" fill="#FF9900"/>
+  <text x="94" y="184" fill="#D5DBDB" font-size="12">Control Plane Controller</text>
+
+  <!-- EKS-A Controllers -->
+  <rect x="300" y="80" width="220" height="140" rx="8" fill="url(#compGrad)" stroke="#FF9900" stroke-width="1.5" filter="url(#shadowSm)"/>
+  <rect x="300" y="80" width="220" height="32" rx="8" fill="#FF9900" opacity="0.2"/>
+  <text x="410" y="102" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">EKS-A Controllers</text>
+  <circle cx="322" cy="130" r="4" fill="#FF9900"/>
+  <text x="334" y="134" fill="#D5DBDB" font-size="12">Cluster Controller</text>
+  <circle cx="322" cy="155" r="4" fill="#FF9900"/>
+  <text x="334" y="159" fill="#D5DBDB" font-size="12">Provider Controller</text>
+  <circle cx="322" cy="180" r="4" fill="#FF9900"/>
+  <text x="334" y="184" fill="#D5DBDB" font-size="12">Packages Controller</text>
+
+  <!-- Flux GitOps -->
+  <rect x="540" y="80" width="220" height="140" rx="8" fill="url(#compGrad)" stroke="#FF9900" stroke-width="1.5" filter="url(#shadowSm)"/>
+  <rect x="540" y="80" width="220" height="32" rx="8" fill="#FF9900" opacity="0.2"/>
+  <text x="650" y="102" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">Flux (GitOps)</text>
+  <circle cx="562" cy="130" r="4" fill="#FF9900"/>
+  <text x="574" y="134" fill="#D5DBDB" font-size="12">Source Controller</text>
+  <circle cx="562" cy="155" r="4" fill="#FF9900"/>
+  <text x="574" y="159" fill="#D5DBDB" font-size="12">Kustomize Controller</text>
+  <circle cx="562" cy="180" r="4" fill="#FF9900"/>
+  <text x="574" y="184" fill="#D5DBDB" font-size="12">Helm Controller</text>
+
+  <!-- Lifecycle Management Bar -->
+  <rect x="60" y="245" width="700" height="46" rx="8" fill="url(#lifecycleGrad)" filter="url(#shadowSm)"/>
+  <text x="410" y="264" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">Cluster Lifecycle Management</text>
+  <text x="410" y="281" text-anchor="middle" fill="#D5DBDB" font-size="11">Create  ──▶  Upgrade  ──▶  Scale  ──▶  Delete</text>
+
+  <!-- Arrows from controllers to lifecycle -->
+  <line x1="170" y1="220" x2="170" y2="245" stroke="#FF9900" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="166,243 170,250 174,243" fill="#FF9900"/>
+  <line x1="410" y1="220" x2="410" y2="245" stroke="#FF9900" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="406,243 410,250 414,243" fill="#FF9900"/>
+
+  <!-- Arrows from management to workload clusters -->
+  <line x1="280" y1="330" x2="210" y2="390" stroke="#FFFFFF" stroke-width="2.5" opacity="0.7"/>
+  <polygon points="206,385 210,395 216,387" fill="#FFFFFF" opacity="0.7"/>
+  <line x1="540" y1="330" x2="610" y2="390" stroke="#FFFFFF" stroke-width="2.5" opacity="0.7"/>
+  <polygon points="604,387 610,395 614,385" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Workload Cluster A -->
+  <rect x="30" y="390" width="370" height="210" rx="12" fill="#0D2B0D" stroke="#2D8C1F" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="390" width="370" height="38" rx="12" fill="url(#wkGradA)"/>
+  <rect x="30" y="410" width="370" height="18" fill="url(#wkGradA)"/>
+  <text x="215" y="415" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">Workload Cluster A</text>
+
+  <!-- Control Plane A -->
+  <rect x="55" y="445" width="320" height="55" rx="6" fill="#1B660F" opacity="0.4" stroke="#2D8C1F" stroke-width="1"/>
+  <text x="215" y="465" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">Control Plane</text>
+  <text x="215" y="485" text-anchor="middle" fill="#AAD4A0" font-size="11">kube-apiserver  |  etcd  |  scheduler  |  controller-manager</text>
+
+  <!-- Worker Nodes A -->
+  <rect x="55" y="515" width="320" height="55" rx="6" fill="#1B660F" opacity="0.4" stroke="#2D8C1F" stroke-width="1"/>
+  <text x="215" y="535" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">Worker Nodes</text>
+  <text x="215" y="555" text-anchor="middle" fill="#AAD4A0" font-size="11">Application Workloads</text>
+
+  <!-- Workload Cluster B -->
+  <rect x="420" y="390" width="370" height="210" rx="12" fill="#0D2B0D" stroke="#2D8C1F" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="420" y="390" width="370" height="38" rx="12" fill="url(#wkGradB)"/>
+  <rect x="420" y="410" width="370" height="18" fill="url(#wkGradB)"/>
+  <text x="605" y="415" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">Workload Cluster B</text>
+
+  <!-- Control Plane B -->
+  <rect x="445" y="445" width="320" height="55" rx="6" fill="#1B660F" opacity="0.4" stroke="#2D8C1F" stroke-width="1"/>
+  <text x="605" y="465" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">Control Plane</text>
+  <text x="605" y="485" text-anchor="middle" fill="#AAD4A0" font-size="11">kube-apiserver  |  etcd  |  scheduler  |  controller-manager</text>
+
+  <!-- Worker Nodes B -->
+  <rect x="445" y="515" width="320" height="55" rx="6" fill="#1B660F" opacity="0.4" stroke="#2D8C1F" stroke-width="1"/>
+  <text x="605" y="535" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">Worker Nodes</text>
+  <text x="605" y="555" text-anchor="middle" fill="#AAD4A0" font-size="11">Application Workloads</text>
+</svg>
